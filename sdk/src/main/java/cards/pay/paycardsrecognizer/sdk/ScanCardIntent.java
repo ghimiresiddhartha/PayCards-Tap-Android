@@ -33,7 +33,7 @@ public final class ScanCardIntent {
     @IntDef(value = {BACK_PRESSED, ADD_MANUALLY_PRESSED})
     public @interface CancelReason {}
 
-
+    @RestrictTo(RestrictTo.Scope.LIBRARY)
     public static final String KEY_SCAN_CARD_REQUEST = "cards.pay.paycardsrecognizer.sdk.ui.ScanCardActivity.SCAN_CARD_REQUEST";
 
     private ScanCardIntent() {
@@ -56,11 +56,6 @@ public final class ScanCardIntent {
 
         public Builder(Context context) {
             mContext = context;
-        }
-
-        public Builder setShowPoweredBy(boolean enable) {
-            mShowPoweredBy = enable;
-            return this;
         }
 
         /**
@@ -99,11 +94,15 @@ public final class ScanCardIntent {
             return this;
         }
 
+        public Builder setShowPoweredBy(boolean enable) {
+            mShowPoweredBy = enable;
+            return this;
+        }
+
         public Intent build() {
             Intent intent = new Intent(mContext, ScanCardActivity.class);
             ScanCardRequest request = new ScanCardRequest(mEnableSound, mScanExpirationDate,
-                    mScanCardHolder, mGrabCardImage);
-            mScanCardHolder, mGrabCardImage, mShowPoweredBy);
+                    mScanCardHolder, mGrabCardImage, mShowPoweredBy);
             intent.putExtra(KEY_SCAN_CARD_REQUEST, request);
             return intent;
         }
