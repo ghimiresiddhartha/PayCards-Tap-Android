@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:keepScreenOn="true"
+    tools:context=".ui.ScanCardActivity">
+
+    <RelativeLayout
+        android:id="@+id/wocr_main_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="invisible"
+        tools:visibility="visible">
+
+        <include layout="@layout/wocr_include_card_detection_layout" />
+
+        <android.support.v7.widget.AppCompatImageButton
+            android:id="@+id/wocr_iv_flash_id"
+            style="@style/wocr_FlashButton"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:src="@drawable/wocr_ic_flash"
+            tools:ignore="RtlHardcoded"
+            tools:visibility="visible" />
+
+        <cards.pay.paycardsrecognizer.sdk.ui.views.ButtonWithTopBorder
+            android:id="@+id/wocr_tv_enter_card_number_id"
+            style="@style/wocr_EnterManuallyButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:includeFontPadding="false"
+            android:text="@string/wocr_button_enter_card_number" />
+
+        <ImageView
+            android:id="@+id/wocr_iv_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentLeft="true"
+            android:layout_alignParentTop="true"
+            android:layout_marginTop="32dp"
+            android:padding="16dp"
+            android:src="@drawable/ic_card_back" />
+
+    </RelativeLayout>
+
+    <cards.pay.paycardsrecognizer.sdk.ui.views.ProgressBarIndeterminate
+        android:id="@+id/wocr_progress_bar"
+        style="@style/Widget.AppCompat.ProgressBar"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+</FrameLayout>
